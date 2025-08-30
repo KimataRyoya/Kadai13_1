@@ -1,5 +1,6 @@
 package org.example;
 
+import java.util.List;
 import java.util.Scanner;
 
 //TIP コードを<b>実行</b>するには、<shortcut actionId="Run"/> を押すか
@@ -7,12 +8,6 @@ import java.util.Scanner;
 public class Main {
 
   public static void main(String[] args) {
-    // Question1 question1 = new Question1();
-    // question1.calculation();  一旦非表示にしておく
-
-    // Question2 question2 = new Question2();
-    // question2.studentManagementProgram(); 問題2ができたらQ2クラスへ移行
-
     Scanner scanner = new Scanner(System.in);
     boolean running = true;
     StudentList studentList = new StudentList();
@@ -24,6 +19,11 @@ public class Main {
 
       int number = scanner.nextInt(); //なぜか改行が入る
 
+      //終了
+      if (number == 6) {
+        System.out.println("終了します");
+        break;
+      }
       switch (number) {
         //追加
         case 1 -> {
@@ -51,31 +51,31 @@ public class Main {
           System.out.println(studentName3 + "の更新後の点数を入力してください： ");
           int studentScore3 = scanner.nextInt();
 
-          for (Student student : studentList.getStudentList()) {
-            if (student.getStudentName().equals(studentName3)) {
-              student.setStudentScore(studentScore3);
-            }
-          }
-
-
+          studentList.getStudentList().stream()
+              .filter(student -> student.getStudentName().equals(studentName3))
+              .forEach(student -> student.setStudentScore(studentScore3));
         }
-        //平均点の計算（製作途中）
+        //平均点の計算
         case 4 -> {
-          System.out.println("終了します　　　　");
+          List<Integer> studentScoreList = studentList.getStudentScoreList();
+
+          double average = studentScoreList.stream()
+              .mapToInt(Integer::intValue)
+              .average()
+              .orElse(0.0);
+
+          System.out.println("平均値は" + average + "です。");
+
         }
         //全情報表示
         case 5 -> {
           System.out.println(studentList);
         }
-        //終了（製作途中）
-        case 6 -> {
-          System.out.println("終了します");
-          break;
-        }
         default -> System.out.println("1～6の数字を選択してください\n");
       }
     }
     scanner.close(); // 使い終わったら閉じる
+
   }
 }
 

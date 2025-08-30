@@ -6,6 +6,8 @@ import java.util.List;
 public class StudentList {
 
   private List<Student> studentList = new ArrayList<>();
+  private List<Integer> studentScoreList = new ArrayList<>();
+
 
   public void addStudent(Student student) {
     studentList.add(student);
@@ -19,7 +21,15 @@ public class StudentList {
     return studentList;
   }
 
-  @Override //これ(情報を一括で表示するもの)はこういうテンプレートと捉えるしかない？　理屈がわからない
+  public List<Integer> getStudentScoreList() {
+    for (Student student : studentList) {
+      studentScoreList.add(student.getStudentScore());
+    }
+    return studentScoreList;
+  }
+
+
+  @Override
   public String toString() {
     return studentList.toString();
   }
